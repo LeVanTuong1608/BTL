@@ -119,3 +119,94 @@ INSERT INTO roles (name, description) VALUES
 ('ADMIN', 'Quản trị hệ thống'),
 ('LIBRARIAN', 'Thủ thư'),
 ('READER', 'Độc giả');
+-- =========================
+-- USERS
+-- =========================
+INSERT INTO users(username, password, full_name, email, phone, role_id) VALUES
+('admin', '123456', 'Nguyễn Văn Admin', 'admin@library.com', '0901000001', 1),
+('librarian1', '123456', 'Trần Thị Lan', 'lan@library.com', '0901000002', 2),
+('librarian2', '123456', 'Phạm Minh Đức', 'duc@library.com', '0901000003', 2),
+('readeruser', '123456', 'Lê Văn An', 'an@library.com', '0901000004', 3);
+
+-- =========================
+-- AUTHORS
+-- =========================
+INSERT INTO authors(name, nationality, biography) VALUES
+('Nam Cao', 'Việt Nam', 'Nhà văn hiện thực'),
+('Nguyễn Nhật Ánh', 'Việt Nam', 'Tác giả văn học thiếu nhi'),
+('Tô Hoài', 'Việt Nam', 'Tác giả Dế Mèn Phiêu Lưu Ký'),
+('J. K. Rowling', 'Anh', 'Tác giả Harry Potter'),
+('George Orwell', 'Anh', 'Tác giả 1984');
+
+-- =========================
+-- PUBLISHERS
+-- =========================
+INSERT INTO publishers(name, address, phone) VALUES
+('NXB Trẻ', 'TP Hồ Chí Minh', '028111111'),
+('NXB Kim Đồng', 'Hà Nội', '024222222'),
+('NXB Giáo Dục', 'Hà Nội', '024333333');
+
+-- =========================
+-- BOOK CATEGORIES
+-- =========================
+INSERT INTO book_categories(name, description) VALUES
+('Tiểu thuyết', 'Sách tiểu thuyết'),
+('Thiếu nhi', 'Sách dành cho thiếu nhi'),
+('Khoa học', 'Sách khoa học'),
+('Lập trình', 'Sách CNTT');
+
+-- =========================
+-- BOOKS
+-- =========================
+INSERT INTO books
+(code, title, author_id, category_id, publisher_id, publish_year, isbn, quantity, price, status)
+VALUES
+('B001', 'Lão Hạc', 1, 1, 1, 2018, '978000000001', 10, 55000, 'AVAILABLE'),
+('B002', 'Chí Phèo', 1, 1, 1, 2019, '978000000002', 8, 60000, 'AVAILABLE'),
+('B003', 'Mắt Biếc', 2, 1, 1, 2020, '978000000003', 15, 85000, 'AVAILABLE'),
+('B004', 'Cho Tôi Xin Một Vé Đi Tuổi Thơ', 2, 2, 2, 2017, '978000000004', 12, 78000, 'AVAILABLE'),
+('B005', 'Dế Mèn Phiêu Lưu Ký', 3, 2, 2, 2016, '978000000005', 20, 65000, 'AVAILABLE'),
+('B006', 'Harry Potter 1', 4, 1, 1, 2015, '978000000006', 7, 120000, 'AVAILABLE'),
+('B007', '1984', 5, 1, 3, 2018, '978000000007', 6, 110000, 'AVAILABLE'),
+('B008', 'Java Cơ Bản', 3, 4, 3, 2023, '978000000008', 18, 95000, 'AVAILABLE');
+
+-- =========================
+-- READERS
+-- =========================
+INSERT INTO readers(code, full_name, email, phone, address) VALUES
+('DG001', 'Lê Văn An', 'an@gmail.com', '0911111111', 'Hà Nội'),
+('DG002', 'Nguyễn Thị Bình', 'binh@gmail.com', '0911111112', 'Đà Nẵng'),
+('DG003', 'Trần Quốc Cường', 'cuong@gmail.com', '0911111113', 'Hải Phòng'),
+('DG004', 'Phạm Thu Hà', 'ha@gmail.com', '0911111114', 'TP Hồ Chí Minh'),
+('DG005', 'Đỗ Minh Khang', 'khang@gmail.com', '0911111115', 'Nam Định');
+
+-- =========================
+-- EMPLOYEES
+-- =========================
+INSERT INTO employees(code, full_name, email, phone, position) VALUES
+('NV001', 'Nguyễn Văn Hùng', 'hung@library.com', '0988111111', 'Thủ thư'),
+('NV002', 'Trần Thị Mai', 'mai@library.com', '0988222222', 'Quản lý');
+
+-- =========================
+-- BORROW TICKETS
+-- =========================
+INSERT INTO borrow_tickets
+(ticket_code, reader_id, employee_id, borrow_date, due_date, return_date, status, fine_amount)
+VALUES
+('PM001', 1, 1, '2026-07-01', '2026-07-10', NULL, 'BORROWING', 0),
+('PM002', 2, 1, '2026-07-02', '2026-07-12', '2026-07-11', 'RETURNED', 0),
+('PM003', 3, 2, '2026-07-05', '2026-07-15', NULL, 'BORROWING', 0),
+('PM004', 4, 2, '2026-06-20', '2026-06-30', '2026-07-05', 'LATE', 50000);
+
+-- =========================
+-- BORROW DETAILS
+-- =========================
+INSERT INTO borrow_details(ticket_id, book_id, quantity, returned_quantity) VALUES
+(1, 1, 1, 0),
+(1, 3, 1, 0),
+(2, 5, 1, 1),
+(2, 8, 1, 1),
+(3, 6, 1, 0),
+(3, 7, 1, 0),
+(4, 2, 1, 1),
+(4, 4, 2, 2);

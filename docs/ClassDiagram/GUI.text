@@ -1,0 +1,211 @@
+@startuml GUI_Controller_Utility
+title Library Management System - View, Controller & Utility
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+
+package "view" {
+
+class LoginFrame{
+
+    -authService:AuthService
+
+    +LoginFrame()
+
+    +login():void
+    +showRegisterDialog():void
+    +clearForm():void
+
+}
+
+class RegisterDialog{
+
+    -authService:AuthService
+
+    +RegisterDialog(owner:Window)
+
+    +register():void
+    +clearForm():void
+
+}
+
+class MainFrame{
+
+    -libraryService:LibraryService
+    -categoryService:CategoryService
+    -authorService:AuthorService
+    -publisherService:PublisherService
+    -readerService:ReaderService
+    -borrowService:BorrowService
+    -statisticsService:StatisticsService
+
+    -bookTable:JTable
+    -categoryTable:JTable
+    -authorTable:JTable
+    -publisherTable:JTable
+    -readerTable:JTable
+
+    +MainFrame(user:User)
+
+    +createSidebar(user:User):JPanel
+    +createTabbedPane():JTabbedPane
+
+    +createBookPanel():JPanel
+    +createCategoryPanel():JPanel
+    +createAuthorPanel():JPanel
+    +createPublisherPanel():JPanel
+    +createReaderPanel():JPanel
+    +createBorrowPanel():JPanel
+    +createStatisticsPanel():JPanel
+
+    +loadBooks():void
+    +loadCategories():void
+    +loadAuthors():void
+    +loadPublishers():void
+    +loadReaders():void
+    +loadBorrowTickets(table:JTable):void
+
+    +filterBooks(keyword:String):void
+
+}
+
+}
+
+package "controller" {
+
+class BookController{
+
+    -bookService:BookService
+
+    +BookController()
+
+    +handleAddBook():void
+    +handleUpdateBook():void
+    +handleDeleteBook():void
+    +handleSearchBook():void
+
+}
+
+}
+
+package "database" {
+
+class DatabaseConnection{
+
+    -connection:Connection
+    -instance:DatabaseConnection
+
+    -DatabaseConnection()
+
+    +getInstance():DatabaseConnection
+    +getConnection():Connection
+
+}
+
+}
+
+package "validator" {
+
+class ValidationUtil{
+
+    {static} +isBlank(value:String):boolean
+    {static} +requireNotBlank(value:String,message:String):void
+    {static} +requirePositiveNumber(value:int,message:String):void
+    {static} +requireValidEmail(email:String):void
+    {static} +requireValidPhone(phone:String):void
+    {static} +requireValidCode(code:String,prefix:String):void
+
+}
+
+}
+
+package "exception" {
+
+class ValidationException{
+
+    +ValidationException(message:String)
+
+}
+
+}
+
+package "constant" {
+
+class AppConstants{
+
+    {static} APP_TITLE:String
+    {static} DB_URL:String
+    {static} DB_USER:String
+    {static} DB_PASSWORD:String
+
+}
+
+}
+
+package "util" {
+
+class DemoDataInitializer{
+
+    {static} +initialize():void
+
+}
+
+}
+
+'==========================
+' VIEW -> SERVICE
+'==========================
+
+LoginFrame --> AuthService
+
+RegisterDialog --> AuthService
+
+MainFrame --> LibraryService
+MainFrame --> AuthorService
+MainFrame --> CategoryService
+MainFrame --> PublisherService
+MainFrame --> ReaderService
+MainFrame --> BorrowService
+MainFrame --> StatisticsService
+
+'==========================
+' CONTROLLER
+'==========================
+
+BookController --> BookService
+
+'==========================
+' DATABASE
+'==========================
+
+BookRepository --> DatabaseConnection
+AuthorRepository --> DatabaseConnection
+CategoryRepository --> DatabaseConnection
+PublisherRepository --> DatabaseConnection
+ReaderRepository --> DatabaseConnection
+EmployeeRepository --> DatabaseConnection
+BorrowTicketRepository --> DatabaseConnection
+UserRepository --> DatabaseConnection
+
+DatabaseConnection ..> AppConstants
+
+'==========================
+' VALIDATION
+'==========================
+
+ValidationUtil ..> ValidationException
+
+ValidationException --|> RuntimeException
+
+'==========================
+' DEMO DATA
+'==========================
+
+DemoDataInitializer --> LibraryService
+DemoDataInitializer --> AuthorService
+DemoDataInitializer --> CategoryService
+DemoDataInitializer --> PublisherService
+DemoDataInitializer --> ReaderService
+
+@enduml

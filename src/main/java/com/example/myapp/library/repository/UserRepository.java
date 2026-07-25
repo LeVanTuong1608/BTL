@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public class UserRepository {
     public Optional<User> login(String username, String password) {
-        String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
+        String sql = "SELECT u.*, r.name as role_name FROM users u JOIN roles r ON u.role_id = r.id WHERE u.username = ? AND u.password = ?";
         try (Connection connection = DatabaseConnection.getInstance().getConnection();
                 PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, username);
@@ -22,7 +22,7 @@ public class UserRepository {
                     user.setId(rs.getInt("id"));
                     user.setUsername(rs.getString("username"));
                     user.setPassword(rs.getString("password"));
-                    user.setRole(rs.getString("role"));
+                    user.setRole(rs.getString("role_name"));
                     user.setFullName(rs.getString("full_name"));
                     return Optional.of(user);
                 }
@@ -65,7 +65,7 @@ public class UserRepository {
                 insertStatement.setString(3, fullName);
                 insertStatement.setString(4, email);
                 insertStatement.setString(5, phone);
-                insertStatement.setInt(6, 1);
+                insertStatement.setInt(6, 3); // READER role
                 return insertStatement.executeUpdate() > 0;
             }
         } catch (SQLException e) {

@@ -76,11 +76,30 @@ public class MainFrame extends JFrame {
         panel.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
         JLabel welcome = new JLabel("Xin chào, " + user.getFullName());
         welcome.setForeground(Color.WHITE);
+        welcome.setFont(new Font("Segoe UI", Font.BOLD, 14));
         JLabel role = new JLabel("Vai trò: " + user.getRole());
         role.setForeground(Color.WHITE);
+        role.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         panel.add(welcome);
         panel.add(Box.createVerticalStrut(10));
         panel.add(role);
+        panel.add(Box.createVerticalGlue());
+        JButton logoutButton = new JButton("Đăng xuất");
+        logoutButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        logoutButton.setBackground(new Color(220, 53, 69));
+        logoutButton.setForeground(Color.WHITE);
+        logoutButton.setFocusPainted(false);
+        logoutButton.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        logoutButton.addActionListener(e -> {
+            int confirm = JOptionPane.showConfirmDialog(this,
+                    "Bạn có chắc muốn đăng xuất?", "Xác nhận",
+                    JOptionPane.YES_NO_OPTION);
+            if (confirm == JOptionPane.YES_OPTION) {
+                dispose();
+                new LoginFrame();
+            }
+        });
+        panel.add(logoutButton);
         return panel;
     }
 
@@ -156,7 +175,7 @@ public class MainFrame extends JFrame {
             }
         });
 
-        JPanel formPanel = new JPanel(new GridLayout(6, 2, 8, 8));
+        JPanel formPanel = new JPanel(new GridLayout(7, 2, 8, 8));
         formPanel.add(new JLabel("Mã sách"));
         formPanel.add(codeField);
         formPanel.add(new JLabel("Tên sách"));
@@ -170,7 +189,6 @@ public class MainFrame extends JFrame {
         formPanel.add(addButton);
         formPanel.add(updateButton);
         formPanel.add(deleteButton);
-
         panel.add(formPanel, BorderLayout.NORTH);
         panel.add(new JScrollPane(bookTable), BorderLayout.CENTER);
         bookTable.getSelectionModel().addListSelectionListener(e -> {
@@ -230,7 +248,8 @@ public class MainFrame extends JFrame {
             try {
                 int selectedRow = categoryTable.getSelectedRow();
                 if (selectedRow >= 0) {
-                    categoryService.deleteCategory(Integer.parseInt(categoryTable.getValueAt(selectedRow, 0).toString()));
+                    categoryService
+                            .deleteCategory(Integer.parseInt(categoryTable.getValueAt(selectedRow, 0).toString()));
                     loadCategories();
                     JOptionPane.showMessageDialog(this, "Xóa thể loại thành công");
                 }
@@ -369,7 +388,8 @@ public class MainFrame extends JFrame {
             try {
                 int selectedRow = publisherTable.getSelectedRow();
                 if (selectedRow >= 0) {
-                    publisherService.deletePublisher(Integer.parseInt(publisherTable.getValueAt(selectedRow, 0).toString()));
+                    publisherService
+                            .deletePublisher(Integer.parseInt(publisherTable.getValueAt(selectedRow, 0).toString()));
                     loadPublishers();
                     JOptionPane.showMessageDialog(this, "Xóa nhà xuất bản thành công");
                 }
@@ -498,8 +518,7 @@ public class MainFrame extends JFrame {
                         Integer.parseInt(readerIdField.getText()),
                         Integer.parseInt(employeeIdField.getText()),
                         ticketCodeField.getText(),
-                        Integer.parseInt(bookIdField.getText())
-                );
+                        Integer.parseInt(bookIdField.getText()));
                 loadBorrowTickets(borrowTable);
                 JOptionPane.showMessageDialog(this, "Mượn sách thành công: " + ticket.getTicketCode());
             } catch (Exception ex) {
@@ -525,9 +544,11 @@ public class MainFrame extends JFrame {
         panel.add(new JScrollPane(borrowTable), BorderLayout.CENTER);
         returnButton.addActionListener(e -> {
             try {
-                BorrowTicket ticket = borrowService.returnBook(ticketCodeField.getText(), java.time.LocalDate.parse(returnDateField.getText()));
+                BorrowTicket ticket = borrowService.returnBook(ticketCodeField.getText(),
+                        java.time.LocalDate.parse(returnDateField.getText()));
                 loadBorrowTickets(borrowTable);
-                JOptionPane.showMessageDialog(this, "Trả sách thành công. Phí phạt: " + ticket.getFineAmount() + " VNĐ");
+                JOptionPane.showMessageDialog(this,
+                        "Trả sách thành công. Phí phạt: " + ticket.getFineAmount() + " VNĐ");
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, ex.getMessage());
             }
@@ -540,7 +561,7 @@ public class MainFrame extends JFrame {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        JPanel cardsPanel = new JPanel(new GridLayout(3, 2, 12, 12));
+        JPanel cardsPanel = new JPanel(new GridLayout(4, 2, 12, 12));
         cardsPanel.add(createStatCard("Tổng số sách", String.valueOf(statisticsService.getBookCount())));
         cardsPanel.add(createStatCard("Sách có sẵn", String.valueOf(statisticsService.getAvailableBookCount())));
         cardsPanel.add(createStatCard("Sách hết hàng", String.valueOf(statisticsService.getOutOfStockBookCount())));
@@ -550,7 +571,8 @@ public class MainFrame extends JFrame {
         cardsPanel.add(createStatCard("Phiếu đã trả", String.valueOf(statisticsService.getReturnedTicketCount())));
         cardsPanel.add(createStatCard("Trạng thái", "Đang hoạt động"));
 
-        JLabel infoLabel = new JLabel("Thông tin thống kê được cập nhật trực tiếp từ cơ sở dữ liệu", SwingConstants.CENTER);
+        JLabel infoLabel = new JLabel("Thông tin thống kê được cập nhật trực tiếp từ cơ sở dữ liệu",
+                SwingConstants.CENTER);
         infoLabel.setBorder(BorderFactory.createEmptyBorder(15, 0, 0, 0));
         panel.add(cardsPanel, BorderLayout.CENTER);
         panel.add(infoLabel, BorderLayout.SOUTH);
@@ -571,21 +593,24 @@ public class MainFrame extends JFrame {
 
     private void loadBooks() {
         List<Book> books = libraryService.getAllBooks();
-        String[] columns = {"ID", "Mã sách", "Tên sách", "Số lượng", "Giá"};
+        String[] columns = { "ID", "Mã sách", "Tên sách", "Số lượng", "Giá" };
         DefaultTableModel model = new DefaultTableModel(columns, 0);
         for (Book book : books) {
-            model.addRow(new Object[]{book.getId(), book.getCode(), book.getTitle(), book.getQuantity(), book.getPrice()});
+            model.addRow(new Object[] { book.getId(), book.getCode(), book.getTitle(), book.getQuantity(),
+                    book.getPrice() });
         }
         bookTable.setModel(model);
     }
 
     private void filterBooks(String keyword) {
         List<Book> books = libraryService.getAllBooks();
-        String[] columns = {"ID", "Mã sách", "Tên sách", "Số lượng", "Giá"};
+        String[] columns = { "ID", "Mã sách", "Tên sách", "Số lượng", "Giá" };
         DefaultTableModel model = new DefaultTableModel(columns, 0);
         for (Book book : books) {
-            if (book.getTitle().toLowerCase().contains(keyword.toLowerCase()) || book.getCode().toLowerCase().contains(keyword.toLowerCase())) {
-                model.addRow(new Object[]{book.getId(), book.getCode(), book.getTitle(), book.getQuantity(), book.getPrice()});
+            if (book.getTitle().toLowerCase().contains(keyword.toLowerCase())
+                    || book.getCode().toLowerCase().contains(keyword.toLowerCase())) {
+                model.addRow(new Object[] { book.getId(), book.getCode(), book.getTitle(), book.getQuantity(),
+                        book.getPrice() });
             }
         }
         bookTable.setModel(model);
@@ -593,50 +618,53 @@ public class MainFrame extends JFrame {
 
     private void loadCategories() {
         List<Category> categories = categoryService.getAllCategories();
-        String[] columns = {"ID", "Tên thể loại", "Mô tả"};
+        String[] columns = { "ID", "Tên thể loại", "Mô tả" };
         DefaultTableModel model = new DefaultTableModel(columns, 0);
         for (Category category : categories) {
-            model.addRow(new Object[]{category.getId(), category.getName(), category.getDescription()});
+            model.addRow(new Object[] { category.getId(), category.getName(), category.getDescription() });
         }
         categoryTable.setModel(model);
     }
 
     private void loadAuthors() {
         List<Author> authors = authorService.getAllAuthors();
-        String[] columns = {"ID", "Tên tác giả", "Quốc tịch"};
+        String[] columns = { "ID", "Tên tác giả", "Quốc tịch" };
         DefaultTableModel model = new DefaultTableModel(columns, 0);
         for (Author author : authors) {
-            model.addRow(new Object[]{author.getId(), author.getName(), author.getNationality()});
+            model.addRow(new Object[] { author.getId(), author.getName(), author.getNationality() });
         }
         authorTable.setModel(model);
     }
 
     private void loadPublishers() {
         List<Publisher> publishers = publisherService.getAllPublishers();
-        String[] columns = {"ID", "Tên NXB", "Địa chỉ", "Điện thoại"};
+        String[] columns = { "ID", "Tên NXB", "Địa chỉ", "Điện thoại" };
         DefaultTableModel model = new DefaultTableModel(columns, 0);
         for (Publisher publisher : publishers) {
-            model.addRow(new Object[]{publisher.getId(), publisher.getName(), publisher.getAddress(), publisher.getPhone()});
+            model.addRow(new Object[] { publisher.getId(), publisher.getName(), publisher.getAddress(),
+                    publisher.getPhone() });
         }
         publisherTable.setModel(model);
     }
 
     private void loadReaders() {
         List<Reader> readers = readerService.getAllReaders();
-        String[] columns = {"ID", "Mã độc giả", "Tên độc giả", "Email", "SĐT"};
+        String[] columns = { "ID", "Mã độc giả", "Tên độc giả", "Email", "SĐT" };
         DefaultTableModel model = new DefaultTableModel(columns, 0);
         for (Reader reader : readers) {
-            model.addRow(new Object[]{reader.getId(), reader.getCode(), reader.getName(), reader.getEmail(), reader.getPhone()});
+            model.addRow(new Object[] { reader.getId(), reader.getCode(), reader.getName(), reader.getEmail(),
+                    reader.getPhone() });
         }
         readerTable.setModel(model);
     }
 
     private void loadBorrowTickets(JTable table) {
         List<BorrowTicket> tickets = borrowService.getAllBorrowTickets();
-        String[] columns = {"ID", "Mã phiếu", "Reader ID", "Employee ID", "Ngày mượn", "Hạn trả", "Trạng thái"};
+        String[] columns = { "ID", "Mã phiếu", "Reader ID", "Employee ID", "Ngày mượn", "Hạn trả", "Trạng thái" };
         DefaultTableModel model = new DefaultTableModel(columns, 0);
         for (BorrowTicket ticket : tickets) {
-            model.addRow(new Object[]{ticket.getId(), ticket.getTicketCode(), ticket.getReaderId(), ticket.getEmployeeId(), ticket.getBorrowDate(), ticket.getDueDate(), ticket.getStatus()});
+            model.addRow(new Object[] { ticket.getId(), ticket.getTicketCode(), ticket.getReaderId(),
+                    ticket.getEmployeeId(), ticket.getBorrowDate(), ticket.getDueDate(), ticket.getStatus() });
         }
         table.setModel(model);
     }

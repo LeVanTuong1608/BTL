@@ -15,18 +15,20 @@ public class RegisterDialog extends JDialog {
 
     public RegisterDialog(Window owner) {
         super(owner, "Đăng ký tài khoản", ModalityType.APPLICATION_MODAL);
-        setSize(420, 320);
+        setSize(460, 400);
         setLocationRelativeTo(owner);
         setLayout(new BorderLayout(10, 10));
 
         JPanel mainPanel = new JPanel(new BorderLayout());
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        mainPanel.setBackground(new Color(245, 247, 250));
 
         JLabel titleLabel = new JLabel("Tạo tài khoản mới", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        titleLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 20));
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
 
-        JPanel formPanel = new JPanel(new GridLayout(6, 2, 8, 8));
+        JPanel formPanel = new JPanel(new GridLayout(6, 2, 10, 10));
+        formPanel.setOpaque(false);
         formPanel.add(new JLabel("Tên đăng nhập"));
         formPanel.add(usernameField);
         formPanel.add(new JLabel("Mật khẩu"));
@@ -39,6 +41,7 @@ public class RegisterDialog extends JDialog {
         formPanel.add(phoneField);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.setOpaque(false);
         JButton registerButton = new JButton("Đăng ký");
         JButton cancelButton = new JButton("Hủy");
         buttonPanel.add(cancelButton);

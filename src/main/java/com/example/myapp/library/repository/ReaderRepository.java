@@ -16,7 +16,7 @@ public class ReaderRepository implements CrudRepository<Reader, Integer> {
     public Reader save(Reader entity) {
         String sql = "INSERT INTO readers (code, full_name, email, phone, address) VALUES (?, ?, ?, ?, ?)";
         try (Connection connection = DatabaseConnection.getInstance().getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, entity.getCode());
             statement.setString(2, entity.getName());
             statement.setString(3, entity.getEmail());
@@ -33,7 +33,7 @@ public class ReaderRepository implements CrudRepository<Reader, Integer> {
     public Optional<Reader> findById(Integer id) {
         String sql = "SELECT * FROM readers WHERE id = ?";
         try (Connection connection = DatabaseConnection.getInstance().getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, id);
             try (ResultSet rs = statement.executeQuery()) {
                 if (rs.next()) {
@@ -57,8 +57,8 @@ public class ReaderRepository implements CrudRepository<Reader, Integer> {
         List<Reader> readers = new ArrayList<>();
         String sql = "SELECT * FROM readers";
         try (Connection connection = DatabaseConnection.getInstance().getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql);
-             ResultSet rs = statement.executeQuery()) {
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet rs = statement.executeQuery()) {
             while (rs.next()) {
                 Reader reader = new Reader();
                 reader.setId(rs.getInt("id"));
@@ -77,7 +77,7 @@ public class ReaderRepository implements CrudRepository<Reader, Integer> {
     public boolean update(Reader entity) {
         String sql = "UPDATE readers SET code = ?, full_name = ?, email = ?, phone = ? WHERE id = ?";
         try (Connection connection = DatabaseConnection.getInstance().getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, entity.getCode());
             statement.setString(2, entity.getName());
             statement.setString(3, entity.getEmail());
@@ -93,7 +93,7 @@ public class ReaderRepository implements CrudRepository<Reader, Integer> {
     public boolean deleteById(Integer id) {
         String sql = "DELETE FROM readers WHERE id = ?";
         try (Connection connection = DatabaseConnection.getInstance().getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, id);
             return statement.executeUpdate() > 0;
         } catch (SQLException e) {

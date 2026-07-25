@@ -1,0 +1,229 @@
+@startuml Repository_Service
+title Library Management System - Repository & Service
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+
+package "repository" {
+
+interface CrudRepository<T,ID>{
+
+    +save(entity:T):T
+    +findById(id:ID):Optional<T>
+    +findAll():List<T>
+    +deleteById(id:ID):boolean
+
+}
+
+class UserRepository{
+
+    +login(username:String,password:String):Optional<User>
+    +register(username:String,password:String,fullName:String,email:String,phone:String):boolean
+
+}
+
+class BookRepository{
+
+    +save(book:Book):Book
+    +findById(id:Integer):Optional<Book>
+    +findAll():List<Book>
+    +deleteById(id:Integer):boolean
+    +update(book:Book):boolean
+    +existsByCode(code:String):boolean
+
+}
+
+class AuthorRepository{
+
+    +save(author:Author):Author
+    +findById(id:Integer):Optional<Author>
+    +findAll():List<Author>
+    +deleteById(id:Integer):boolean
+    +update(author:Author):boolean
+
+}
+
+class CategoryRepository{
+
+    +save(category:Category):Category
+    +findById(id:Integer):Optional<Category>
+    +findAll():List<Category>
+    +deleteById(id:Integer):boolean
+    +update(category:Category):boolean
+
+}
+
+class PublisherRepository{
+
+    +save(publisher:Publisher):Publisher
+    +findById(id:Integer):Optional<Publisher>
+    +findAll():List<Publisher>
+    +deleteById(id:Integer):boolean
+    +update(publisher:Publisher):boolean
+
+}
+
+class ReaderRepository{
+
+    +save(reader:Reader):Reader
+    +findById(id:Integer):Optional<Reader>
+    +findAll():List<Reader>
+    +deleteById(id:Integer):boolean
+    +update(reader:Reader):boolean
+
+}
+
+class EmployeeRepository{
+
+    +save(employee:Employee):Employee
+    +findById(id:Integer):Optional<Employee>
+    +findAll():List<Employee>
+    +deleteById(id:Integer):boolean
+
+}
+
+class BorrowTicketRepository{
+
+    +save(ticket:BorrowTicket):BorrowTicket
+    +findById(id:Integer):Optional<BorrowTicket>
+    +findAll():List<BorrowTicket>
+    +deleteById(id:Integer):boolean
+    +update(ticket:BorrowTicket):boolean
+
+}
+
+BookRepository ..|> CrudRepository
+AuthorRepository ..|> CrudRepository
+CategoryRepository ..|> CrudRepository
+PublisherRepository ..|> CrudRepository
+ReaderRepository ..|> CrudRepository
+EmployeeRepository ..|> CrudRepository
+BorrowTicketRepository ..|> CrudRepository
+
+}
+
+package "service" {
+
+class AuthService{
+
+    -userRepository:UserRepository
+
+    +login(username:String,password:String):Optional<User>
+    +register(username:String,password:String,fullName:String,email:String,phone:String):boolean
+
+}
+
+class LibraryService{
+
+    -bookRepository:BookRepository
+
+    +addBook(book:Book):Book
+    +updateBook(book:Book):boolean
+    +getAllBooks():List<Book>
+    +deleteBook(id:int):boolean
+
+}
+
+class BookService{
+
+    +addBook():void
+
+}
+
+class AuthorService{
+
+    -authorRepository:AuthorRepository
+
+    +addAuthor(author:Author):Author
+    +updateAuthor(author:Author):boolean
+    +getAllAuthors():List<Author>
+    +deleteAuthor(id:int):boolean
+
+}
+
+class CategoryService{
+
+    -categoryRepository:CategoryRepository
+
+    +addCategory(category:Category):Category
+    +updateCategory(category:Category):boolean
+    +getAllCategories():List<Category>
+    +deleteCategory(id:int):boolean
+
+}
+
+class PublisherService{
+
+    -publisherRepository:PublisherRepository
+
+    +addPublisher(publisher:Publisher):Publisher
+    +updatePublisher(publisher:Publisher):boolean
+    +getAllPublishers():List<Publisher>
+    +deletePublisher(id:int):boolean
+
+}
+
+class ReaderService{
+
+    -readerRepository:ReaderRepository
+
+    +addReader(reader:Reader):Reader
+    +updateReader(reader:Reader):boolean
+    +getAllReaders():List<Reader>
+    +deleteReader(id:int):boolean
+
+}
+
+class BorrowService{
+
+    -borrowTicketRepository:BorrowTicketRepository
+    -bookRepository:BookRepository
+
+    +borrowBook(readerId:int,employeeId:int,bookCode:String,quantity:int):BorrowTicket
+    +returnBook(ticketCode:String,returnDate:LocalDate):BorrowTicket
+    +calculateFine(dueDate:LocalDate,returnDate:LocalDate):double
+    +getAllBorrowTickets():List<BorrowTicket>
+
+}
+
+class StatisticsService{
+
+    -bookRepository:BookRepository
+    -readerRepository:ReaderRepository
+    -borrowTicketRepository:BorrowTicketRepository
+
+    +getBookCount():int
+    +getAvailableBookCount():int
+    +getOutOfStockBookCount():int
+    +getBorrowingBookCount():int
+    +getReaderCount():int
+    +getOverdueTicketCount():int
+    +getReturnedTicketCount():int
+
+}
+
+}
+
+AuthService --> UserRepository
+
+LibraryService --> BookRepository
+
+BookService --> BookRepository
+
+AuthorService --> AuthorRepository
+
+CategoryService --> CategoryRepository
+
+PublisherService --> PublisherRepository
+
+ReaderService --> ReaderRepository
+
+BorrowService --> BorrowTicketRepository
+BorrowService --> BookRepository
+
+StatisticsService --> BookRepository
+StatisticsService --> ReaderRepository
+StatisticsService --> BorrowTicketRepository
+
+@enduml

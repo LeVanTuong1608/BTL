@@ -1,0 +1,300 @@
+@startuml Model
+title Library Management System - Model Class Diagram
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+
+package "model" {
+
+abstract class Person{
+    -id:int
+    -name:String
+    -phone:String
+    -email:String
+
+    +Person()
+    +Person(id:int,name:String,phone:String,email:String)
+
+    +getId():int
+    +setId(id:int):void
+
+    +getName():String
+    +setName(name:String):void
+
+    +getPhone():String
+    +setPhone(phone:String):void
+
+    +getEmail():String
+    +setEmail(email:String):void
+}
+
+class Reader{
+    -code:String
+
+    +Reader()
+    +Reader(id:int,name:String,phone:String,email:String,code:String)
+
+    +getCode():String
+    +setCode(code:String):void
+}
+
+class Employee{
+    -code:String
+    -position:String
+
+    +Employee()
+    +Employee(id:int,name:String,phone:String,email:String,code:String,position:String)
+
+    +getCode():String
+    +setCode(code:String):void
+
+    +getPosition():String
+    +setPosition(position:String):void
+}
+
+class Role{
+    -id:int
+    -name:String
+    -description:String
+
+    +Role()
+
+    +getId():int
+    +setId(int):void
+
+    +getName():String
+    +setName(String):void
+
+    +getDescription():String
+    +setDescription(String):void
+}
+
+class User{
+    -id:int
+    -username:String
+    -password:String
+    -fullName:String
+    -email:String
+    -phone:String
+    -role:Role
+
+    +User()
+
+    +getId():int
+    +setId(int):void
+
+    +getUsername():String
+    +setUsername(String):void
+
+    +getPassword():String
+    +setPassword(String):void
+
+    +getFullName():String
+    +setFullName(String):void
+
+    +getEmail():String
+    +setEmail(String):void
+
+    +getPhone():String
+    +setPhone(String):void
+
+    +getRole():Role
+    +setRole(Role):void
+}
+
+class Author{
+    -id:int
+    -name:String
+    -nationality:String
+    -biography:String
+
+    +Author()
+
+    +getId():int
+    +setId(int):void
+
+    +getName():String
+    +setName(String):void
+
+    +getNationality():String
+    +setNationality(String):void
+
+    +getBiography():String
+    +setBiography(String):void
+}
+
+class Category{
+    -id:int
+    -name:String
+    -description:String
+
+    +Category()
+
+    +getId():int
+    +setId(int):void
+
+    +getName():String
+    +setName(String):void
+
+    +getDescription():String
+    +setDescription(String):void
+}
+
+class Publisher{
+    -id:int
+    -name:String
+    -address:String
+    -phone:String
+
+    +Publisher()
+
+    +getId():int
+    +setId(int):void
+
+    +getName():String
+    +setName(String):void
+
+    +getAddress():String
+    +setAddress(String):void
+
+    +getPhone():String
+    +setPhone(String):void
+}
+
+class Book{
+
+    -id:int
+    -code:String
+    -title:String
+    -authorId:int
+    -categoryId:int
+    -publisherId:int
+    -publishYear:int
+    -isbn:String
+    -quantity:int
+    -price:double
+    -status:String
+
+    +Book()
+
+    +getId():int
+    +setId(int):void
+
+    +getCode():String
+    +setCode(String):void
+
+    +getTitle():String
+    +setTitle(String):void
+
+    +getAuthorId():int
+    +setAuthorId(int):void
+
+    +getCategoryId():int
+    +setCategoryId(int):void
+
+    +getPublisherId():int
+    +setPublisherId(int):void
+
+    +getPublishYear():int
+    +setPublishYear(int):void
+
+    +getIsbn():String
+    +setIsbn(String):void
+
+    +getQuantity():int
+    +setQuantity(int):void
+
+    +getPrice():double
+    +setPrice(double):void
+
+    +getStatus():String
+    +setStatus(String):void
+}
+
+class BorrowTicket{
+
+    -id:int
+    -ticketCode:String
+    -readerId:int
+    -employeeId:int
+    -borrowDate:LocalDate
+    -dueDate:LocalDate
+    -returnDate:LocalDate
+    -status:String
+    -fineAmount:double
+
+    +BorrowTicket()
+
+    +getId():int
+    +setId(int):void
+
+    +getTicketCode():String
+    +setTicketCode(String):void
+
+    +getReaderId():int
+    +setReaderId(int):void
+
+    +getEmployeeId():int
+    +setEmployeeId(int):void
+
+    +getBorrowDate():LocalDate
+    +setBorrowDate(LocalDate):void
+
+    +getDueDate():LocalDate
+    +setDueDate(LocalDate):void
+
+    +getReturnDate():LocalDate
+    +setReturnDate(LocalDate):void
+
+    +getStatus():String
+    +setStatus(String):void
+
+    +getFineAmount():double
+    +setFineAmount(double):void
+}
+
+class BorrowDetail{
+
+    -id:int
+    -ticketId:int
+    -bookId:int
+    -quantity:int
+    -returnedQuantity:int
+
+    +BorrowDetail()
+
+    +getId():int
+    +setId(int):void
+
+    +getTicketId():int
+    +setTicketId(int):void
+
+    +getBookId():int
+    +setBookId(int):void
+
+    +getQuantity():int
+    +setQuantity(int):void
+
+    +getReturnedQuantity():int
+    +setReturnedQuantity(int):void
+}
+
+}
+
+Person <|-- Reader
+Person <|-- Employee
+
+Role "1" <-- "0..*" User : role
+
+Author "1" <-- "0..*" Book
+Category "1" <-- "0..*" Book
+Publisher "1" <-- "0..*" Book
+
+Reader "1" <-- "0..*" BorrowTicket
+Employee "1" <-- "0..*" BorrowTicket
+
+BorrowTicket "1" *-- "1..*" BorrowDetail
+Book "1" <-- "0..*" BorrowDetail
+
+@enduml

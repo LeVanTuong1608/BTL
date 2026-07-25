@@ -1,0 +1,113 @@
+@startuml
+hide methods
+hide circle
+skinparam classAttributeIconSize 0
+
+class Roles {
+    +id : INT <<PK>>
+    name : VARCHAR(50)
+    description : VARCHAR(255)
+}
+
+class Users {
+    +id : INT <<PK>>
+    username : VARCHAR(50)
+    password : VARCHAR(255)
+    full_name : VARCHAR(100)
+    email : VARCHAR(100)
+    phone : VARCHAR(20)
+    role_id : INT <<FK>>
+    created_at : TIMESTAMP
+}
+
+class Authors {
+    +id : INT <<PK>>
+    name : VARCHAR(100)
+    nationality : VARCHAR(100)
+    biography : TEXT
+}
+
+class Publishers {
+    +id : INT <<PK>>
+    name : VARCHAR(100)
+    address : VARCHAR(255)
+    phone : VARCHAR(20)
+}
+
+class BookCategories {
+    +id : INT <<PK>>
+    name : VARCHAR(100)
+    description : TEXT
+}
+
+class Books {
+    +id : INT <<PK>>
+    code : VARCHAR(50)
+    title : VARCHAR(255)
+    author_id : INT <<FK>>
+    category_id : INT <<FK>>
+    publisher_id : INT <<FK>>
+    publish_year : INT
+    isbn : VARCHAR(20)
+    quantity : INT
+    price : DOUBLE
+    status : VARCHAR(20)
+}
+
+class Readers {
+    +id : INT <<PK>>
+    code : VARCHAR(50)
+    full_name : VARCHAR(100)
+    email : VARCHAR(100)
+    phone : VARCHAR(20)
+    address : VARCHAR(255)
+    created_at : TIMESTAMP
+}
+
+class Employees {
+    +id : INT <<PK>>
+    code : VARCHAR(50)
+    full_name : VARCHAR(100)
+    email : VARCHAR(100)
+    phone : VARCHAR(20)
+    position : VARCHAR(100)
+    created_at : TIMESTAMP
+}
+
+class BorrowTickets {
+    +id : INT <<PK>>
+    ticket_code : VARCHAR(50)
+    reader_id : INT <<FK>>
+    employee_id : INT <<FK>>
+    borrow_date : DATE
+    due_date : DATE
+    return_date : DATE
+    status : VARCHAR(20)
+    fine_amount : DOUBLE
+}
+
+class BorrowDetails {
+    +id : INT <<PK>>
+    ticket_id : INT <<FK>>
+    book_id : INT <<FK>>
+    quantity : INT
+    returned_quantity : INT
+}
+
+'=========================
+' Relationships
+'=========================
+
+Roles "1" -- "0..*" Users : role_id
+
+Authors "1" -- "0..*" Books : author_id
+BookCategories "1" -- "0..*" Books : category_id
+Publishers "1" -- "0..*" Books : publisher_id
+
+Readers "1" -- "0..*" BorrowTickets : reader_id
+Employees "1" -- "0..*" BorrowTickets : employee_id
+
+BorrowTickets "1" *-- "1..*" BorrowDetails : contains
+Books "1" -- "0..*" BorrowDetails : borrowed
+
+@enduml

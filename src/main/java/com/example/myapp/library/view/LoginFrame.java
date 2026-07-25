@@ -45,7 +45,15 @@ public class LoginFrame extends JFrame {
         formPanel.add(registerButton);
 
         loginButton.addActionListener(e -> {
-            Optional<User> user = authService.login(usernameField.getText(), new String(passwordField.getPassword()));
+            String username = usernameField.getText().trim();
+            String password = new String(passwordField.getPassword());
+
+            if (username.isEmpty() || password.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Vui lòng nhập tên đăng nhập và mật khẩu");
+                return;
+            }
+
+            Optional<User> user = authService.login(username, password);
             if (user.isPresent()) {
                 JOptionPane.showMessageDialog(this, "Đăng nhập thành công");
                 new MainFrame(user.get());
